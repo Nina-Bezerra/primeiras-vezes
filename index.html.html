@@ -1,0 +1,562 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body { font-family: 'DM Sans', sans-serif; }
+
+  .root {
+    padding: 2rem 1rem 3rem;
+    max-width: 680px;
+  }
+
+  .hero {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-tag {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-text-tertiary);
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    line-height: 1.2;
+    margin-bottom: 0.4rem;
+  }
+
+  .hero-sub {
+    font-size: 14px;
+    color: var(--color-text-secondary);
+    font-weight: 300;
+  }
+
+  .progress-bar-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 1.5rem auto 0;
+    max-width: 340px;
+  }
+
+  .progress-bar {
+    flex: 1;
+    height: 5px;
+    background: var(--color-border-tertiary);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    border-radius: 99px;
+    background: var(--color-text-primary);
+    transition: width 0.4s ease;
+  }
+
+  .progress-label {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+    white-space: nowrap;
+  }
+
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 1.5rem;
+    justify-content: center;
+  }
+
+  .tab {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    padding: 5px 14px;
+    border-radius: 99px;
+    border: 0.5px solid var(--color-border-secondary);
+    background: transparent;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .tab:hover {
+    background: var(--color-background-secondary);
+    color: var(--color-text-primary);
+  }
+
+  .tab.active {
+    background: var(--color-text-primary);
+    color: var(--color-background-primary);
+    border-color: var(--color-text-primary);
+  }
+
+  .tab .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  .section {
+    display: none;
+  }
+
+  .section.visible {
+    display: block;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+  }
+
+  .section-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    font-style: italic;
+  }
+
+  .section-count {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--color-text-tertiary);
+  }
+
+  .items-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  @media (max-width: 480px) {
+    .items-grid { grid-template-columns: 1fr; }
+  }
+
+  .item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: var(--border-radius-md);
+    border: 0.5px solid var(--color-border-tertiary);
+    cursor: pointer;
+    transition: all 0.15s;
+    background: var(--color-background-primary);
+    user-select: none;
+  }
+
+  .item:hover {
+    border-color: var(--color-border-secondary);
+    background: var(--color-background-secondary);
+  }
+
+  .item.done {
+    border-style: dashed;
+    opacity: 0.6;
+  }
+
+  .item.done .item-text {
+    text-decoration: line-through;
+    color: var(--color-text-tertiary);
+  }
+
+  .item-check {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 0.5px solid var(--color-border-secondary);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+    transition: all 0.15s;
+  }
+
+  .item.done .item-check {
+    background: var(--color-text-primary);
+    border-color: var(--color-text-primary);
+  }
+
+  .checkmark {
+    display: none;
+  }
+
+  .item.done .checkmark {
+    display: block;
+  }
+
+  .item-num {
+    font-size: 10px;
+    color: var(--color-text-tertiary);
+    font-weight: 500;
+    min-width: 16px;
+    margin-top: 2px;
+    line-height: 1;
+  }
+
+  .item-text {
+    font-size: 13px;
+    color: var(--color-text-primary);
+    font-weight: 400;
+    line-height: 1.4;
+  }
+
+  .confetti-hint {
+    text-align: center;
+    font-size: 12px;
+    color: var(--color-text-tertiary);
+    margin-top: 1.5rem;
+    font-style: italic;
+  }
+</style>
+
+<div class="root">
+  <div class="hero">
+    <p class="hero-tag">lista de vida</p>
+    <h1 class="hero-title">10 anos de primeiras vezes</h1>
+    <p class="hero-sub">76 experiências para viver com intenção</p>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+      </div>
+      <span class="progress-label" id="progress-label">0 de 76 feitos</span>
+    </div>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-section="all" onclick="showSection('all', this)">
+      <span class="dot" style="background:#888"></span> Todos
+    </button>
+    <button class="tab" data-section="s0" onclick="showSection('s0', this)">
+      <span class="dot" style="background:#7F77DD"></span> Pessoal
+    </button>
+    <button class="tab" data-section="s1" onclick="showSection('s1', this)">
+      <span class="dot" style="background:#1D9E75"></span> Viagens
+    </button>
+    <button class="tab" data-section="s2" onclick="showSection('s2', this)">
+      <span class="dot" style="background:#D85A30"></span> Gastronomia
+    </button>
+    <button class="tab" data-section="s3" onclick="showSection('s3', this)">
+      <span class="dot" style="background:#D4537E"></span> Conexões
+    </button>
+    <button class="tab" data-section="s4" onclick="showSection('s4', this)">
+      <span class="dot" style="background:#378ADD"></span> Aprendizados
+    </button>
+    <button class="tab" data-section="s5" onclick="showSection('s5', this)">
+      <span class="dot" style="background:#639922"></span> Corpo & saúde
+    </button>
+    <button class="tab" data-section="s6" onclick="showSection('s6', this)">
+      <span class="dot" style="background:#BA7517"></span> Carreira
+    </button>
+    <button class="tab" data-section="s7" onclick="showSection('s7', this)">
+      <span class="dot" style="background:#A32D2D"></span> Memória & alma
+    </button>
+  </div>
+
+  <div id="all-section" class="section visible">
+  </div>
+
+  <div id="s0-section" class="section"></div>
+  <div id="s1-section" class="section"></div>
+  <div id="s2-section" class="section"></div>
+  <div id="s3-section" class="section"></div>
+  <div id="s4-section" class="section"></div>
+  <div id="s5-section" class="section"></div>
+  <div id="s6-section" class="section"></div>
+  <div id="s7-section" class="section"></div>
+
+  <p class="confetti-hint">Clique em cada item para marcar como feito ✓</p>
+</div>
+
+<script>
+const sections = [
+  {
+    id: 's0',
+    title: 'Experiências pessoais',
+    color: '#7F77DD',
+    items: [
+      'Assistir ao nascer do sol na praia',
+      'Passar um dia inteiro sem celular',
+      'Escrever uma carta para o seu "eu do futuro"',
+      'Fazer terapia pela primeira vez',
+      'Fazer um retiro de silêncio (mesmo que caseiro)',
+      'Fazer algo sozinha que normalmente faria acompanhada',
+      'Passar um dia inteiro sem reclamar',
+      'Fazer um álbum físico de memórias',
+      'Pintar um quadro',
+      'Escrever um conto curto',
+      'Fazer aula de dança diferente',
+      'Cantar em um karaokê',
+      'Fotografar um dia inteiro da sua vida',
+      'Publicar algo autoral online',
+      'Fazer um curso fora da sua área',
+      'Montar uma playlist temática da sua vida',
+      'Gravar um vídeo contando sua história',
+    ]
+  },
+  {
+    id: 's1',
+    title: 'Viagens & descobertas',
+    color: '#1D9E75',
+    items: [
+      'Conhecer uma cidade próxima e desconhecida',
+      'Dormir em pousada ou hostel diferente',
+      'Fazer uma trilha leve na natureza',
+      'Conhecer um museu novo',
+      'Ir a um show de um artista que nunca ouviu',
+      'Turistar na própria cidade',
+      'Fazer um passeio de barco',
+      'Conhecer um café novo por um mês inteiro',
+      'Ver o pôr do sol de um lugar alto',
+      'Fazer um bate-volta inesperado',
+      'Viajar com amigas',
+    ]
+  },
+  {
+    id: 's2',
+    title: 'Gastronomia',
+    color: '#D85A30',
+    items: [
+      'Cozinhar um prato de culinária internacional',
+      'Comer algo que sempre evitou',
+      'Fazer uma aula de culinária',
+      'Jantar sozinha em um restaurante',
+      'Organizar um jantar temático em casa',
+      'Passar um dia se alimentando de forma vegetariana/vegana',
+      'Aprender a fazer uma sobremesa clássica',
+      'Criar uma receita própria',
+    ]
+  },
+  {
+    id: 's3',
+    title: 'Conexões & generosidade',
+    color: '#D4537E',
+    items: [
+      'Fazer voluntariado',
+      'Organizar um jantar para amigos em casa',
+      'Escrever uma carta de gratidão para alguém especial',
+      'Ensinar algo gratuitamente para alguém',
+    ]
+  },
+  {
+    id: 's4',
+    title: 'Aprendizados',
+    color: '#378ADD',
+    items: [
+      'Aprender palavras básicas em outro idioma',
+      'Fazer um curso rápido online fora da sua área',
+      'Aprender algo manual (costura, tricô, macramê…)',
+      'Estudar um tema filosófico',
+      'Ler um clássico da literatura',
+      'Aprender primeiros socorros',
+      'Fazer um curso de oratória',
+      'Estudar astronomia básica',
+      'Aprender algo tecnológico novo',
+      'Ler 12 livros em um único ano',
+    ]
+  },
+  {
+    id: 's5',
+    title: 'Corpo & saúde',
+    color: '#639922',
+    items: [
+      'Experimentar pilates ou treino funcional',
+      'Caminhar ao amanhecer',
+      'Fazer uma massagem terapêutica',
+      'Fazer um dia de spa',
+      'Participar de uma corrida ou caminhada coletiva',
+      'Fazer exames preventivos completos',
+      'Experimentar um banho de mar noturno',
+      'Criar uma nova rotina matinal',
+    ]
+  },
+  {
+    id: 's6',
+    title: 'Carreira & criação',
+    color: '#BA7517',
+    items: [
+      'Dar uma palestra',
+      'Publicar um artigo ou trabalho autoral',
+      'Criar um projeto pessoal do zero',
+      'Aprender uma habilidade fora da sua função',
+      'Participar de um congresso ou evento internacional',
+      'Fazer networking de forma intencional',
+      'Criar algo que gere uma renda extra',
+      'Celebrar uma conquista profissional com estilo',
+    ]
+  },
+  {
+    id: 's7',
+    title: 'Memória & alma',
+    color: '#A32D2D',
+    items: [
+      'Passar o aniversário de forma totalmente diferente',
+      'Fazer um detox digital de uma semana',
+      'Dormir cedo por 30 dias seguidos',
+      'Escrever uma autobiografia curta',
+      'Criar uma cápsula do tempo',
+      'Fazer algo que sempre te deu medo',
+      'Assistir 10 filmes clássicos do cinema',
+      'Fazer uma sessão profissional de fotos',
+      'Olhar fotos antigas e registrar memórias por escrito',
+      'Escrever sobre algo emocionalmente difícil e como você superou',
+    ]
+  },
+];
+
+let done = new Set();
+
+function getStorageKey(i) { return 'pv_' + i; }
+
+function loadDone() {
+  try {
+    let all = [];
+    sections.forEach((s, si) => {
+      s.items.forEach((_, ii) => {
+        const globalIdx = getGlobalIndex(si, ii);
+        const v = window.storage && window.storage.get ? null : null;
+        const stored = localStorage ? null : null;
+        // Use in-memory only
+      });
+    });
+  } catch(e) {}
+}
+
+function getGlobalIndex(si, ii) {
+  let count = 0;
+  for (let i = 0; i < si; i++) count += sections[i].items.length;
+  return count + ii;
+}
+
+function updateProgress() {
+  const total = sections.reduce((a,s) => a + s.items.length, 0);
+  const doneCount = done.size;
+  const pct = Math.round((doneCount / total) * 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-label').textContent = doneCount + ' de ' + total + ' feitos';
+}
+
+function toggleItem(globalIdx, el) {
+  if (done.has(globalIdx)) {
+    done.delete(globalIdx);
+    el.classList.remove('done');
+  } else {
+    done.add(globalIdx);
+    el.classList.add('done');
+  }
+  updateProgress();
+  syncAllSections();
+}
+
+let globalNum = 0;
+
+function buildSection(sectionId, filterSid) {
+  const container = document.getElementById(sectionId);
+  container.innerHTML = '';
+
+  let gIdx = 0;
+  sections.forEach((s, si) => {
+    const shouldShow = filterSid === null || filterSid === si;
+    const base = sections.slice(0, si).reduce((a, x) => a + x.items.length, 0);
+
+    if (!shouldShow) {
+      gIdx += s.items.length;
+      return;
+    }
+
+    const header = document.createElement('div');
+    header.className = 'section-header';
+    header.innerHTML = `<div class="section-dot" style="background:${s.color}"></div>
+      <span class="section-title">${s.title}</span>
+      <span class="section-count">${s.items.length} itens</span>`;
+    container.appendChild(header);
+
+    const grid = document.createElement('div');
+    grid.className = 'items-grid';
+
+    s.items.forEach((text, ii) => {
+      const globalIdx = base + ii;
+      const itemEl = document.createElement('div');
+      itemEl.className = 'item' + (done.has(globalIdx) ? ' done' : '');
+      itemEl.dataset.idx = globalIdx;
+      itemEl.innerHTML = `
+        <div class="item-check">
+          <svg class="checkmark" width="10" height="10" viewBox="0 0 10 10" fill="none">
+            <path d="M1.5 5L4 7.5L8.5 2.5" stroke="var(--color-background-primary)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="item-num">${globalIdx + 1}</span>
+        <span class="item-text">${text}</span>`;
+      itemEl.addEventListener('click', function() {
+        toggleItem(globalIdx, this);
+      });
+      grid.appendChild(itemEl);
+    });
+
+    container.appendChild(grid);
+    if (si < sections.length - 1 && filterSid === null) {
+      const spacer = document.createElement('div');
+      spacer.style.marginBottom = '1.5rem';
+      container.appendChild(spacer);
+    }
+  });
+}
+
+function syncAllSections() {
+  document.querySelectorAll('.item').forEach(el => {
+    const idx = parseInt(el.dataset.idx);
+    if (done.has(idx)) {
+      el.classList.add('done');
+    } else {
+      el.classList.remove('done');
+    }
+  });
+}
+
+function showSection(key, btn) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('visible'));
+
+  if (key === 'all') {
+    buildSection('all-section', null);
+    document.getElementById('all-section').classList.add('visible');
+  } else {
+    const si = parseInt(key.replace('s',''));
+    buildSection(key + '-section', si);
+    document.getElementById(key + '-section').classList.add('visible');
+  }
+  syncAllSections();
+}
+
+buildSection('all-section', null);
+updateProgress();
+</script>
